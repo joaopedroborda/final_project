@@ -6,5 +6,6 @@ export interface RoomBookingsRepository {
     update(id: string, data: Partial<RoomBooking>): Promise<RoomBooking>
     delete(id: string): Promise<RoomBooking>
     list(): Promise<RoomBooking[]>
+    // ! room_id está em snake_case, o padrão do projeto é camelCase (roomId)
     findByRoom(room_id: string): Promise<RoomBooking[]>
 }

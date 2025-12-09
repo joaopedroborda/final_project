@@ -9,6 +9,7 @@ type DeleteStudentResult = Either<
   undefined
 >
 
+// ! O nome da classe deveria ser DeleteStudentUsecase (singular) para manter o padrão do projeto
 export class DeleteStudentUsecase {
   constructor(
     private readonly studentsRepository: StudentsRepository

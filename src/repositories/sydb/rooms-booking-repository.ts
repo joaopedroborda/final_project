@@ -30,6 +30,7 @@ export class SydbRoomBookingRepository implements RoomBookingsRepository{
         return Object.values(roombookingObj)
     }
 
+    // ! room_id está em snake_case, o padrão do projeto é camelCase (roomId)
     async findByRoom(room_id: string): Promise<RoomBooking[]> {
     const allBookings = database.ref('room-booking').val() as Record<string, RoomBooking> | null
     if (!allBookings) return []

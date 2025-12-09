@@ -11,6 +11,7 @@ ZodCustomError,
 Student
 >
 
+// ! O nome da classe deveria ser ReadStudentUsecase (singular) para manter o padrão do projeto
 export class ReadStudentsUsecase {
 	constructor (
 		private readonly studentsRepository: StudentsRepository

@@ -23,6 +23,7 @@ export class DeleteGearsLoanUsecase {
 
     const { id } = parse.data
 
+    // ! O metodo find não existe no GearsLoanRepository
     const gearsloan = await this.gearsloansRepository.find(id)
 
     if (!gearsloan) {

@@ -14,6 +14,7 @@ RoomBooking
 export class UpdateRoomBookingUsecase {
   constructor(private readonly roomsBookingsRepository: RoomBookingsRepository) {}
 
+  // ! payload deveria ser do tipo JSONObject para manter o padrão do projeto
   async execute(payload: unknown): Promise<UpdateRoomResult> {
     const parse = UpdateRoomBookingSchema.safeParse(payload)
 
@@ -22,11 +23,13 @@ export class UpdateRoomBookingUsecase {
     }
 
     const data = parse.data
+    // ? o que é exam???
     const roomExam = await this.roomsBookingsRepository.find(data.id)
 
     if (!roomExam) {
       return left(
         new NotFoundError(
+          // ? Usuario???
           'Usuário Não encontrado',
           'Nenhum usuário foi encontrado!',
           'room_not_found'
@@ -34,6 +37,8 @@ export class UpdateRoomBookingUsecase {
       )
     }
 
+    // ? Que que isso????
+    // ! Para que declarar data e depois desestruturar ela?
     const { id, ...updateFields } = data
     const updatedRoomBooking = await this.roomsBookingsRepository.update(id, updateFields)
 
