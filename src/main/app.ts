@@ -9,9 +9,14 @@ import fastify, {
 import {
     validatorCompiler,
     serializerCompiler,
-    type ZodTypeProvider
+    type ZodTypeProvider,
+    jsonSchemaTransform,
+    createJsonSchemaTransformObject
 } from 'fastify-type-provider-zod'
 import { ZodError } from "zod";
+
+import fastifySwaggerUi, {  } from '@fastify/swagger-ui'
+import fastifySwagger, { } from '@fastify/swagger'
 
 
 export type FastifyTypedInstance = FastifyInstance<
@@ -50,5 +55,37 @@ app.setErrorHandler((error, request, reply) => {
 
 app.setValidatorCompiler(validatorCompiler)
 app.setSerializerCompiler(serializerCompiler)
+
+const urlClear = (url: string) => {
+  if(url.endsWith('/') && url !== '/') {
+    return url.replace(/\/$/, '')
+  }
+
+  return url
+}
+
+app.setValidatorCompiler(validatorCompiler)
+  app.setSerializerCompiler(serializerCompiler)
+app.register(fastifySwagger, { 
+		openapi: {
+			info: {
+				title: 'Sypos Workspaces API',
+				version: '1.0.0',
+			},
+			tags: [
+				{ name: 'user', description: 'User related end-points' },
+				{ name: 'workspace', description: 'Workspace related end-points' },
+			],
+		},
+		
+		transform(documentObject) {
+			documentObject.url = urlClear(documentObject.url)
+			documentObject.route.url = urlClear(documentObject.route.url)
+			
+			return jsonSchemaTransform(documentObject)
+		},
+	})
+
+  app.register(fastifySwaggerUi, { routePrefix: '/docs' })
 
 export { app };

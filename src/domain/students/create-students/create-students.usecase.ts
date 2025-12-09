@@ -9,7 +9,10 @@ type CreateStudentResult = Either<
 ZodCustomError,
 Student
 >
+
+// ! O nome da classe deveria ser CreateStudentUsecase (singular) para manter o padrão do projeto
 export class CreateStudentUsecase {
+	// ! Apenas classes iniciam com letra maiúscula, variáveis, atributos, metodos etc iniciam com letra minúscula (studentsRepository)
 	constructor(
 		private readonly StudentsRepository: StudentsRepository
 	) { }

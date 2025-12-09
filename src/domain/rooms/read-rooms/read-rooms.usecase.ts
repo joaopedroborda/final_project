@@ -11,6 +11,7 @@ ZodCustomError,
 Room
 >
 
+// ! O nome da classe deveria ser ReadRoomUsecase (singular) para manter o padrão do projeto
 export class ReadRoomsUsecase {
 	constructor (
 		private readonly roomsRepository: RoomsRepository

@@ -36,6 +36,7 @@ export class ReadGearsLoansUsecase {
             )
         }
 
+        // ! O metodo find não existe no GearsLoanRepository
         const gearsloanData = await this.gearsloansRepository.find(data.gears_id)
 
         if(!gearsloanData){

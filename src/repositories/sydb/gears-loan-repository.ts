@@ -9,6 +9,8 @@ export class SydbGearsLoanRepository implements GearsLoanRepository{
         return { ...data }
     }
 
+    // ! find_student, find_gears, student_id e gears_id estão em snake_case, o padrão do projeto é camelCase (findStudent, findGears, studentId, gearsId)
+    // ! Os nomes estão muito genericos, seria interessante algo mais específico como findByStudentId e findByGearsId
     async find_student(student_id: string): Promise<GearsLoan | null> {
         return database.ref(`gearsloan/${student_id}`).val() as GearsLoan | null
     }

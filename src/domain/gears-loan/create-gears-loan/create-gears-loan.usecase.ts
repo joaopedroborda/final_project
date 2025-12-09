@@ -10,6 +10,8 @@ type CreateGearsLoanResult = Either<
 ZodCustomError,
 GearsLoan
 >
+
+// ! O nome da classe deveria ser CreateGearsLoanUsecase (singular) para manter o padrão do projeto
 export class CreateGearsLoanUsecase {
     constructor(
         private readonly gearsloansRepository: GearsLoanRepository
@@ -34,6 +36,7 @@ export class CreateGearsLoanUsecase {
         if(!gearsloanData.gears_id){
             return left(
                 new NotFoundError(
+                    // ? Aqui não é nem erro de codigo, é de português mesmo
                     'Sala Não encontrada',
                     'Nenhum sala com o id informado foi encontrada',
                     'rooms_not_found'

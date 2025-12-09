@@ -73,6 +73,7 @@ export class CreateRoomBookingUsecase {
             id: randomUUID(),
             start_time: startTime.toISOString(),
             end_time: endTime.toISOString(),
+            // ! snake_case deve ser usado para dados no banco de dados ou enviados/recebidos via API
             isBooked: true
         }
 

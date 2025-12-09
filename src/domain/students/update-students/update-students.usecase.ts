@@ -11,6 +11,7 @@ ZodCustomError | NotFoundError,
 Student
 >
 
+// ! O nome da classe deveria ser UpdateStudentUsecase (singular) para manter o padrão do projeto
 export class UpdateStudentUsecase {
   constructor(private readonly studentsRepository: StudentsRepository) {}
 
